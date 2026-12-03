@@ -1,0 +1,487 @@
+Server check completed
+================================
+      SERVER HEALTH CHECK
+================================
+Current User:
+sai
+Hostname:
+GOJO
+Current Date:
+Thu Dec  3 14:28:30 UTC 2026
+CPU and Load Information:
+ 14:28:30 up 1 day,  4:59,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       520Mi       3.0Gi        44Mi       301Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+none            1.9G     0  1.9G   0% /usr/lib/modules/6.6.87.1-microsoft-standard-WSL2
+none            1.9G  4.0K  1.9G   1% /mnt/wsl
+drivers         476G  240G  237G  51% /usr/lib/wsl/drivers
+/dev/sdd       1007G  1.7G  955G   1% /
+none            1.9G  932K  1.9G   1% /mnt/wslg
+none            1.9G     0  1.9G   0% /usr/lib/wsl/lib
+rootfs          1.9G  2.7M  1.9G   1% /init
+none            1.9G  568K  1.9G   1% /run
+none            1.9G     0  1.9G   0% /run/lock
+none            1.9G     0  1.9G   0% /run/shm
+none            1.9G   40M  1.8G   3% /mnt/wslg/versions.txt
+none            1.9G   40M  1.8G   3% /mnt/wslg/doc
+C:\             476G  240G  237G  51% /mnt/c
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           1.9G     0  1.9G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+none            1.0M     0  1.0M   0% /run/credentials/console-getty.service
+tmpfs           1.9G  8.0K  1.9G   1% /run/user/1000
+Disk Usage Warning:
+Disk usage is normal.
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 14:48:11 UTC 2026
+Current User:
+sai
+Hostname:
+GOJO
+Current Date:
+Thu Dec  3 14:48:11 UTC 2026
+CPU and Load Information:
+ 14:48:11 up 1 day,  5:19,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       516Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Disk usage is normal.
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 14:50:47 UTC 2026
+Current User:
+sai
+Hostname:
+GOJO
+Current Date:
+Thu Dec  3 14:50:47 UTC 2026
+CPU and Load Information:
+ 14:50:47 up 1 day,  5:21,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       519Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Disk usage is normal.
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 14:52:46 UTC 2026
+Current User:
+sai
+Hostname:
+GOJO
+Current Date:
+Thu Dec  3 14:52:46 UTC 2026
+CPU and Load Information:
+ 14:52:46 up 1 day,  5:23,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       519Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Disk usage is normal.
++ echo ================================
+================================
++ echo '      SERVER HEALTH CHECK'
+      SERVER HEALTH CHECK
++ echo ================================
+================================
+++ date
++ echo 'Report Generated: Thu Dec  3 14:59:56 UTC 2026'
+Report Generated: Thu Dec  3 14:59:56 UTC 2026
++ echo 'Current User:'
+Current User:
++ whoami
+sai
++ echo Hostname:
+Hostname:
++ hostname
+GOJO
++ echo 'Current Date:'
+Current Date:
++ date
+Thu Dec  3 14:59:56 UTC 2026
++ echo 'CPU and Load Information:'
+CPU and Load Information:
++ uptime
+ 14:59:56 up 1 day,  5:30,  1 user,  load average: 0.00, 0.00, 0.00
++ echo 'CPU Load Check:'
+CPU Load Check:
+++ awk '{print $1}' /proc/loadavg
++ LOAD_AVERAGE=0.00
++ echo 'Current 1-minute load average: 0.00'
+Current 1-minute load average: 0.00
++ awk -v current_load=0.00 'BEGIN {exit !(current_load >= 2.0)}'
++ echo 'CPU load is normal.'
+CPU load is normal.
++ echo 'Memory Usage:'
+Memory Usage:
++ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       522Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
++ echo 'Memory Usage Warning:'
+Memory Usage Warning:
+++ free
+++ awk '/Mem:/ {printf "%.0f", ($3/$2)*100}'
++ MEMORY_USAGE=14
++ echo 'Current memory usage: 14%'
+Current memory usage: 14%
++ '[' 14 -ge 80 ']'
++ echo 'Memory usage is normal.'
+Memory usage is normal.
++ echo 'Disk Usage:'
+Disk Usage:
++ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
++ echo 'Disk Usage Warning:'
+Disk Usage Warning:
+++ df /
+++ awk 'NR==2 {print $5}'
+++ tr -d %
++ DISK_USAGE=1
++ echo 'Current disk usage: 1%'
+Current disk usage: 1%
++ '[' 1 -ge 80 ']'
++ echo 'Disk usage is normal.'
+Disk usage is normal.
++ echo ================================
+================================
++ echo '       OVERALL SERVER STATUS'
+       OVERALL SERVER STATUS
++ echo ================================
+================================
++ '[' HEALTHY = HEALTHY ']'
++ echo 'SERVER STATUS: HEALTHY'
+SERVER STATUS: HEALTHY
++ echo ================================
+================================
++ echo '       HEALTH CHECK COMPLETED'
+       HEALTH CHECK COMPLETED
++ echo ================================
+================================
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 15:00:33 UTC 2026
+Current User:
+sai
+Hostname:
+GOJO
+Current Date:
+Thu Dec  3 15:00:33 UTC 2026
+CPU and Load Information:
+ 15:00:33 up 1 day,  5:31,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       517Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: HEALTHY
+================================
+       HEALTH CHECK COMPLETED
+================================
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 15:01:34 UTC 2026
+Current User:
+sai
+Hostname:
+GOJO
+Current Date:
+Thu Dec  3 15:01:34 UTC 2026
+CPU and Load Information:
+ 15:01:34 up 1 day,  5:32,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       520Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+WARNING: Memory usage is above 80%!
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: WARNING
+================================
+       HEALTH CHECK COMPLETED
+================================
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 15:03:05 UTC 2026
+Current User:
+sai
+Hostname:
+GOJO
+Current Date:
+Thu Dec  3 15:03:05 UTC 2026
+CPU and Load Information:
+ 15:03:05 up 1 day,  5:34,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       520Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: HEALTHY
+================================
+       HEALTH CHECK COMPLETED
+================================
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 15:24:11 UTC 2026
+Current User:
+sai
+Server Name:
+GOJO
+Current Date:
+Thu Dec  3 15:24:11 UTC 2026
+CPU and Load Information:
+ 15:24:11 up 1 day,  5:55,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       516Mi       3.0Gi        44Mi       302Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: HEALTHY
+================================
+       HEALTH CHECK COMPLETED
+================================
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 15:47:43 UTC 2026
+Current User:
+sai
+Server Name:
+GOJO
+Current Date:
+Thu Dec  3 15:47:43 UTC 2026
+CPU and Load Information:
+ 15:47:43 up 1 day,  6:09,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       515Mi       3.0Gi        44Mi       305Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: HEALTHY
+================================
+       HEALTH CHECK COMPLETED
+================================
+Hostname check: SUCCESS
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 15:54:44 UTC 2026
+Current User:
+sai
+Server Name:
+GOJO
+Current Date:
+Thu Dec  3 15:54:44 UTC 2026
+CPU and Load Information:
+ 15:54:44 up 1 day,  6:16,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       515Mi       3.0Gi        44Mi       305Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: HEALTHY
+================================
+       HEALTH CHECK COMPLETED
+================================
+Hostname check: SUCCESS
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 16:17:38 UTC 2026
+Current User:
+sai
+Server Name:
+GOJO
+Current Date:
+Thu Dec  3 16:17:38 UTC 2026
+CPU and Load Information:
+ 16:17:38 up 1 day,  6:39,  1 user,  load average: 0.00, 0.00, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.00
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       522Mi       3.0Gi        44Mi       312Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: HEALTHY
+================================
+       HEALTH CHECK COMPLETED
+================================
+Hostname check: SUCCESS
+================================
+      SERVER HEALTH CHECK
+================================
+Report Generated: Thu Dec  3 21:49:22 IST 2026
+Current User:
+sai
+Server Name:
+GOJO
+Current Date:
+Thu Dec  3 21:49:22 IST 2026
+CPU and Load Information:
+ 21:49:22 up 1 day,  6:41,  1 user,  load average: 0.06, 0.02, 0.00
+CPU Load Check:
+Current 1-minute load average: 0.06
+CPU load is normal.
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       514Mi       2.9Gi        44Mi       375Mi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory Usage Warning:
+Current memory usage: 14%
+Memory usage is normal.
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+Disk Usage Warning:
+Current disk usage: 1%
+Disk usage is normal.
+================================
+       OVERALL SERVER STATUS
+================================
+SERVER STATUS: HEALTHY
+================================
+       HEALTH CHECK COMPLETED
+================================
+Hostname check: SUCCESS
