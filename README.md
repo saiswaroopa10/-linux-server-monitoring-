@@ -1,81 +1,143 @@
 # Linux Server Monitoring Project
 
-## Project Overview
-This project demonstrates Linux system administration skills by creating a server health monitoring script and automating its execution using Cron.
+## 1. Project Overview
 
-## Objectives
+This project monitors Linux system health using a Bash shell script.
+
+It collects CPU load, memory usage, and disk usage information, identifies warning conditions, and stores monitoring reports in log files.
+
+Cron is used to automate monitoring.
+
+## 2. Project Objectives
+
 - Monitor CPU load.
-- Check memory usage.
+- Monitor memory usage.
 - Monitor disk usage.
-- Identify warning conditions.
+- Identify high resource usage.
 - Generate server health reports.
-- Store monitoring reports in log files.
 - Automate monitoring using Cron.
 
-## Technologies Used
+## 3. Technologies Used
+
 - Ubuntu Linux (WSL2)
 - Bash Shell Scripting
 - Linux Commands
 - Cron
 - Git and GitHub
 
-## Project Structure
+## 4. Project Structure
 
 ```text
 linux-server-monitoring/
+├── README.md
 ├── documentation/
 ├── logs/
-│   └── health_check.log
-├── scripts/
-│   ├── health_check.sh
-│   └── health_check_backup.sh
-├── urls.txt
-└── README.md
+│   ├── health_check.log
+│   └── cron_test.log
+└── scripts/
+    ├── health_check.sh
+    └── health_check_backup.sh
+
 ```
 
-## How to Run
+## 5. Monitoring Features
 
-1. Open the Ubuntu terminal.
-2. Navigate to the project directory.
-3. Execute the monitoring script:
+### CPU Monitoring
+- Reads the 1-minute load average.
+- Detects available processing units using nproc.
+- Calculates a warning threshold at 80% of the processing unit count.
+- Displays a warning when the threshold is reached.
 
-```bash
-./scripts/health_check.sh
-```
+Note: Load average is not the same as CPU utilization.
 
-## Automation Using Cron
+### Memory Monitoring
+- Collects memory information using free.
+- Calculates estimated memory usage using available memory.
+- Displays a warning when usage reaches 80%.
 
-The script is scheduled to run every day at 9:00 AM IST.
+### Disk Monitoring
+- Collects disk information using df.
+- Checks root filesystem usage (/).
+- Displays a warning when disk usage reaches 80%.
 
-```bash
-0 9 * * * /bin/bash /home/sai/linux-server-monitoring/scripts/health_check.sh
-```
+### Overall Server Status
+- Displays HEALTHY when all monitored resources are below their warning thresholds.
+- Displays WARNING when a monitored resource reaches its threshold.
 
-## Log Monitoring
+## 6. How to Run
+
+Navigate to the project directory:
+
+    cd ~/linux-server-monitoring
+
+Execute the monitoring script:
+
+    bash scripts/health_check.sh
+
+## 7. Log Monitoring
 
 Monitoring reports are stored in:
 
-```text
-logs/health_check.log
-```
+    logs/health_check.log
 
-To view the latest log entries:
+View the latest reports:
 
-```bash
-tail -n 15 logs/health_check.log
-```
+    tail -n 15 logs/health_check.log
 
-## Learning Outcomes
-- Linux file and directory management
-- User and group management
-- File permissions
-- Process and service management
-- System resource monitoring
-- Linux networking and logs
-- Bash scripting and functions
-- Conditional statements and loops
-- Cron job automation
-- Git version control
+## 8. Cron Automation
 
-## Project Status
-Completed practical implementation of a Linux server monitoring script and Cron-based scheduling.
+The monitoring script is scheduled to run every day at 9:00 AM.
+
+Cron expression:
+
+    0 9 * * * /bin/bash /home/sai/linux-server-monitoring/scripts/health_check.sh
+
+Check scheduled jobs:
+
+    crontab -l
+
+Check Cron service:
+
+    sudo service cron status
+
+Note: In WSL2, Ubuntu and the Cron service must be running for scheduled jobs to execute.
+
+## 9. Testing and Validation
+
+The following tests have been performed:
+
+- Bash syntax validation using bash -n.
+- Manual execution of the monitoring script.
+- CPU load monitoring.
+- Memory usage monitoring.
+- Disk usage monitoring.
+- Log file generation.
+- Cron service status verification.
+- Temporary Cron test job execution.
+
+## 10. Learning Outcomes
+
+- Linux file and directory management.
+- User and group management.
+- File permissions.
+- Process management.
+- System resource monitoring.
+- Linux log management.
+- Bash scripting and functions.
+- Conditional statements.
+- Cron job automation.
+- Git and GitHub.
+
+## 11. Current Limitations
+
+- Disk monitoring currently checks only the root filesystem.
+- CPU monitoring uses load average, not direct CPU utilization.
+- Cron automation in WSL depends on the Ubuntu environment running.
+
+## 12. Project Status
+
+Core monitoring script implemented and tested.
+
+Cron scheduling configured and temporary Cron execution verified.
+
+Documentation and final GitHub publication are in progress.

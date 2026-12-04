@@ -37,10 +37,14 @@ uptime
 echo "CPU Load Check:"
 
 LOAD_AVERAGE=$(awk '{print $1}' /proc/loadavg)
-
+CPU_COUNT=$(nproc)
+CPU_THRESHOLD=$(awk -v cpu="$CPU_COUNT" 'BEGIN {printf "%.1f", cpu * 0.80}')
 echo "Current 1-minute load average: $LOAD_AVERAGE"
 
-if awk -v current_load="$LOAD_AVERAGE" 'BEGIN {exit !(current_load >= 2.0)}'
+echo "Available CPU processing units: $CPU_COUNT"
+echo "CPU load warning threshold: $CPU_THRESHOLD"
+
+if awk -v current_load="$LOAD_AVERAGE" -v threshold="$CPU_THRESHOLD" 'BEGIN {exit !(current_load >= threshold)}'
 then
     echo "WARNING: CPU load is high!"
     STATUS="WARNING"
@@ -54,7 +58,7 @@ free -h
 
 echo "Memory Usage Warning:"
 
-MEMORY_USAGE=$(free | awk '/Mem:/ {printf "%.0f", ($3/$2)*100}')
+MEMORY_USAGE=$(free | awk '/Mem:/ {printf "%.0f", (($2-$7)/$2)*100}')
 
 echo "Current memory usage: $MEMORY_USAGE%"
 
