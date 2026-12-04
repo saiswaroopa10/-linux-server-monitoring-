@@ -1,7 +1,9 @@
 #!/bin/bash
 
 # Log file location
-LOG_FILE="/home/sai/linux-server-monitoring/logs/health_check.log"
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOG_FILE="$SCRIPT_DIR/../logs/health_check.log"
 
 # Initial server status
 
